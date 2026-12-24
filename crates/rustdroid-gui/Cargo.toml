@@ -1,0 +1,31 @@
+[package]
+name = "rustdroid-gui"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Lightweight Rust-dark egui desktop interface for RustDroid."
+
+[[bin]]
+name = "rustdroid-gui"
+path = "src/main.rs"
+
+[dependencies]
+anyhow.workspace = true
+eframe = { version = "0.31", default-features = false, features = ["default_fonts", "glow"] }
+image = { version = "0.25", default-features = false, features = ["png"] }
+rfd = "0.15"
+rustdroid-adb.workspace = true
+rustdroid-apk.workspace = true
+rustdroid-core.workspace = true
+rustdroid-runtime.workspace = true
+rustdroid-stream.workspace = true
+rustdroid-vm.workspace = true
+rustdroid-win.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+
+[target.'cfg(windows)'.build-dependencies]
+winresource = "0.1"
